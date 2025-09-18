@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BPA — Modern HTML Tables</title>
+  <style>
+    :root{
+      --bg:#0f172a; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* material-ish purple */
+      --accent-2:#06b6d4;
+      --surface:#0b1220;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --gap:18px;
+      --text:#e6eef8;
+      --maxw:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071029 0%, #071b2a 60%);color:var(--text);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+
+    h1{font-size:20px;margin:0 0 14px 0;letter-spacing:-0.2px}
+    p.lead{color:var(--muted);margin:6px 0 22px 0;font-size:14px}
+
+    /* shared table styles */
+    .table-card{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:16px;border-radius:12px;margin-bottom:var(--gap);border:1px solid rgba(255,255,255,0.03)}
+    .table-card header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .badge{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 20px rgba(124,58,237,0.18);font-weight:600;color:white}
+    .table-title{font-size:15px;margin:0}
+    .table-sub{font-size:12px;color:var(--muted);margin:0}
+
+    table{width:100%;border-collapse:separate;border-spacing:0;background:transparent}
+    thead{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px)}
+    thead th{position:sticky;top:0;padding:12px 14px;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid rgba(255,255,255,0.04)}
+    tbody td{padding:14px;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:14px}
+
+    tbody tr{transition:transform .12s ease, background .12s ease}
+    tbody tr:hover{transform:translateY(-4px);background:linear-gradient(90deg, rgba(124,58,237,0.03), rgba(6,182,212,0.02))}
+
+    tbody tr:nth-child(even) td{background:linear-gradient(90deg, rgba(255,255,255,0.008), transparent)}
+
+    caption{caption-side:top;text-align:left;padding-bottom:8px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .wrap{padding:18px}
+      thead th, tbody td{padding:10px}
+    }
+
+    /* compact and pill cells */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.02);color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    /* highlight column */
+    .benefit{color:var(--accent-2);font-weight:600}
+
+    /* small helper grid for multi-column layouts */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    /* accessible focus states */
+    a.button{display:inline-block;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--text);text-decoration:none;border:1px solid rgba(255,255,255,0.03)}
+    a.button:focus{outline:3px solid rgba(124,58,237,0.18)}
+
+    /* subtle footer note */
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Business Process Automation — Tables</h1>
+    <p class="lead">Three responsive, modern-styled HTML tables you can embed directly. Each table uses accessible markup, sticky headers, and a contemporary visual style inspired by Material/MD3.</p>
+
+    <div class="grid">
+      <!-- Comparison Table -->
+      <section class="table-card" aria-labelledby="comp-title">
+        <header>
+          <div class="badge">1</div>
+          <div>
+            <h2 id="comp-title" class="table-title">Manual Work vs. Business Process Automation</h2>
+            <p class="table-sub">Clear, side-by-side comparison of outcomes and benefits.</p>
+          </div>
+        </header>
+        <table role="table" aria-describedby="comp-caption">
+          <caption id="comp-caption">Shows differences across five business aspects and the tangible benefit delivered by automation.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Aspect</th>
+              <th scope="col">Manual Execution</th>
+              <th scope="col">With BPA</th>
+              <th scope="col">Tangible Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Speed</td>
+              <td>Hours or days per task</td>
+              <td>Seconds or minutes</td>
+              <td class="benefit">Faster turnaround, increased capacity</td>
+            </tr>
+            <tr>
+              <td>Accuracy</td>
+              <td>High risk of errors</td>
+              <td>Consistent, near-100% accuracy</td>
+              <td class="benefit">Fewer reworks; reduced compliance risk</td>
+            </tr>
+            <tr>
+              <td>Scalability</td>
+              <td>Requires hiring more staff</td>
+              <td>Easily handles increased workloads</td>
+              <td class="benefit">Growth without proportional costs</td>
+            </tr>
+            <tr>
+              <td>Cost</td>
+              <td>Higher labor + error-related expenses</td>
+              <td>Lower operational costs</td>
+              <td class="benefit">30–60% typical cost savings</td>
+            </tr>
+            <tr>
+              <td>Employee focus</td>
+              <td>Repetitive, low-value tasks</td>
+              <td>Strategic, creative, customer-facing work</td>
+              <td class="benefit">Higher job satisfaction & innovation</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Tip: Use this table as a hero comparison on landing pages to quickly demonstrate ROI to stakeholders.</p>
+      </section>
+
+      <!-- Tool Categories Table -->
+      <section class="table-card" aria-labelledby="tools-title">
+        <header>
+          <div class="badge">2</div>
+          <div>
+            <h2 id="tools-title" class="table-title">Tool Categories for Automation</h2>
+            <p class="table-sub">Select tools that fit the maturity and scale of your processes.</p>
+          </div>
+        </header>
+        <table role="table" aria-describedby="tools-caption">
+          <caption id="tools-caption">Typical tiers of automation tools and where they apply.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool Type</th>
+              <th scope="col">Examples</th>
+              <th scope="col">Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic Automation</td>
+              <td><span class="pill">Excel macros</span> <span class="pill">Google Apps Script</span> <span class="pill">Zapier</span></td>
+              <td>Small tasks, startups, early testing</td>
+            </tr>
+            <tr>
+              <td>Mid-Level</td>
+              <td><span class="pill">HubSpot Workflows</span> <span class="pill">Salesforce Automation</span></td>
+              <td>Marketing, sales, CRM-driven processes</td>
+            </tr>
+            <tr>
+              <td>Advanced RPA</td>
+              <td><span class="pill">UiPath</span> <span class="pill">Blue Prism</span> <span class="pill">Automation Anywhere</span></td>
+              <td>Enterprise finance, operations, volume-driven tasks</td>
+            </tr>
+            <tr>
+              <td>AI-Powered</td>
+              <td><span class="pill">OpenAI / ChatGPT APIs</span> <span class="pill">IBM Watson</span> <span class="pill">Azure AI</span></td>
+              <td>Predictive analytics, NLP, intelligent routing</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Tip: Combine tiers — start basic for speed, then scale to RPA/AI where ROI justifies investment.</p>
+      </section>
+    </div>
+
+    <!-- Full-width table: Real-world results -->
+    <section class="table-card" aria-labelledby="results-title">
+      <header>
+        <div class="badge">3</div>
+        <div>
+          <h2 id="results-title" class="table-title">Real-World Automation Results</h2>
+          <p class="table-sub">Examples that communicate impact using concrete numbers.</p>
+        </div>
+      </header>
+
+      <table role="table" aria-describedby="results-caption">
+        <caption id="results-caption">Industry examples showing processes automated and the outcome achieved.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Industry</th>
+            <th scope="col">Automated Process</th>
+            <th scope="col">Result Achieved</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Manufacturing</td>
+            <td>Invoice processing (OCR + RPA)</td>
+            <td>Approval times reduced from 14 days → &lt;48 hours</td>
+          </tr>
+          <tr>
+            <td>Retail</td>
+            <td>Inventory management & restocking rules</td>
+            <td>Stockouts reduced by 35%</td>
+          </tr>
+          <tr>
+            <td>Logistics</td>
+            <td>Shipment data entry across carriers</td>
+            <td>$500K annual savings; 85% reduction in clerical headcount</td>
+          </tr>
+          <tr>
+            <td>Healthcare</td>
+            <td>Patient intake and appointment scheduling</td>
+            <td>Average wait times reduced by 40%</td>
+          </tr>
+          <tr>
+            <td>Customer Service</td>
+            <td>AI chat + helpdesk routing</td>
+            <td>24/7 responses; 60% reduction in ticket volume</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">Want this exported as a lightweight component (Tailwind or React) or converted to CSV/JSON? I can generate those next.</p>
+    </section>
+
+    <footer style="margin-top:8px;text-align:right">
+      <a href="#" class="button" onclick="alert('Copy the HTML from the canvas file.');return false">Copy HTML</a>
+    </footer>
+  </div>
+</body>
+</html>
